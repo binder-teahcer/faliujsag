@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Történelmi Faliújság</title>
+    <style>
+        body {
+            background-color: #ADD8E6; /* Világoskék háttér */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); /* Kétszer nagyobb megjelenő dobozok */
+            gap: 20px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+        .post {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            word-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+        }
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .add-post-form {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            max-width: 400px; /* Feleakkora széles felület */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .add-post-form input,
+        .add-post-form textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .add-post-form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header">Történelmi faliújság: a reformkor és a forradalom</h1>
+
+    <div class="add-post-form">
+        <h2>Új bejegyzés hozzáadása</h2>
+        <input type="text" id="postText" placeholder="Írd ide a szöveget...">
+        <input type="text" id="postImage" placeholder="Kép URL-je (opcionális)">
+        <button onclick="addPost()">Hozzáad</button>
+    </div>
+
+    <div class="container" id="postsContainer">
+        </div>
+
+    <script>
+        function addPost() {
+            const text = document.getElementById('postText').value;
+            const imageUrl = document.getElementById('postImage').value;
+            
+            if (text.trim() === '' && imageUrl.trim() === '') {
+                alert('Legalább szöveget vagy képet adj hozzá!');
+                return;
+            }
+
+            const postContainer = document.getElementById('postsContainer');
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post';
+
+            if (imageUrl.trim() !== '') {
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = 'Bejegyzés képe';
+                img.className = 'post-image';
+                postDiv.appendChild(img);
+            }
+
+            if (text.trim() !== '') {
+                const p = document.createElement('p');
+                p.textContent = text;
+                postDiv.appendChild(p);
+            }
+
+            postContainer.appendChild(postDiv);
+
+            document.getElementById('postText').value = '';
+            document.getElementById('postImage').value = '';
+        }
+    </script>
+
+</body>
+</html>
